@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY PROFILE | SYSTEM ONLINE</title>
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #0f0f13;
+            --text-primary: #e0e0e0;
+            --text-secondary: #888;
+            --accent-cyan: #00f3ff;
+            --accent-purple: #bc13fe;
+            --border-color: #333;
+            --glow-cyan: 0 0 10px rgba(0, 243, 255, 0.5);
+            --glow-purple: 0 0 10px rgba(188, 19, 254, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-cyan);
+            text-shadow: var(--glow-cyan);
+            letter-spacing: 2px;
+        }
+
+        .status {
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            padding: 5px 10px;
+            border-radius: 2px;
+            box-shadow: var(--glow-cyan);
+            animation: pulse 2s infinite;
+        }
+
+        /* Grid Layout */
+        .grid-wrapper {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            opacity: 0.5;
+        }
+
+        .card::after {
+            content: "MODULE_LOADED";
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            font-size: 10px;
+            color: var(--text-secondary);
+            opacity: 0.5;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            color: var(--accent-purple);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .card-title::before {
+            content: '>';
+            margin-right: 10px;
+            color: var(--accent-cyan);
+        }
+
+        /* Module 1: Profile */
+        .profile-content {
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .avatar-placeholder {
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--glow-cyan);
+            background: rgba(0, 243, 255, 0.1);
+        }
+
+        .typing-text {
+            border-right: 2px solid var(--accent-cyan);
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 3s steps(30, end), blink-caret 0.75s step-end infinite;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* Module 2: Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            background: var(--bg-color);
+            border: 2px solid var(--accent-cyan);
+            border-radius: 50%;
+            box-shadow: var(--glow-cyan);
+        }
+
+        .timeline-date {
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Module 3: Stats/Skills */
+        .skill-bar {
+            margin-bottom: 15px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .progress-bg {
+            height: 6px;
+            background: #222;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+
+        /* Module 4: Contact */
+        .contact-list {
+            list-style: none;
+        }
+
+        .contact-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(188, 19, 254, 0.1);
+            border: 1px solid var(--accent-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--accent-purple);
+        }
+
+        .contact-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-link:hover {
+            color: var(--accent-cyan);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 40px;
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 5px rgba(0, 243, 255, 0.2); }
+            50% { box-shadow: 0 0 15px rgba(0, 243, 255, 0.6); }
+            100% { box-shadow: 0 0 5px rgba(0, 243, 255, 0.2); }
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--accent-cyan) }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">&lt;USER_PROFILE /&gt;</div>
+            <div class="status">SYSTEM ONLINE</div>
+        </header>
+
+        <div class="grid-wrapper">
+            <!-- Module 1: Identity -->
+            <div class="card">
+                <div class="card-title">IDENTITY_CORE</div>
+                <div class="profile-content">
+                    <div class="avatar-placeholder">
+                        <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div style="width: fit-content; margin-bottom: 15px;">
+                        <h2 class="typing-text">Hi，我是 [你的名字]</h2>
+                    </div>
+                    <div style="text-align: center; color: var(--text-secondary); font-size: 0.9rem;">
+                        <p style="color: var(--accent-cyan); margin-bottom: 8px;">内地生 | 澳门科技大学在读</p>
+                        <p>代码敲出逻辑，像素构建秩序</p>
+                        <p>专注于「技术落地」与「创意实践」</p>
+                        <p style="margin-top: 8px; font-size: 0.8rem; opacity: 0.8;">偶尔分享学习笔记与项目碎片</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 2: Timeline (Education) -->
+            <div class="card">
+                <div class="card-title">CHRONOLOGY_LOG</div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-date">2025 - PRESENT</div>
+                        <div class="timeline-title">深圳大学</div>
+                        <div class="timeline-desc">Shenzhen University</div>
+                        <div class="timeline-desc" style="color: var(--accent-cyan); margin-top: 5px;">> 本科 / Undergraduate</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-date">2019 - 2022</div>
+                        <div class="timeline-title">南通中学</div>
+                        <div class="timeline-desc">Nantong High School</div>
+                        <div class="timeline-desc" style="color: var(--accent-cyan); margin-top: 5px;">> 高中 / High School</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Module 3: Capabilities -->
+            <div class="card">
+                <div class="card-title">SYS_CAPABILITIES</div>
+                <div class="skill-bar">
+                    <div class="skill-name"><span>LEARNING_ABILITY</span><span>90%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 90%"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-name"><span>CREATIVITY</span><span>85%</span></div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 85%"></div></div>
+                </div>
+                <div class="skill-bar">
+                    <div class="skill-name"><span>CODING</span><span>LOADING...</span></div>
+                    <div class="progress-bg"><div class="progress-fill" style="width: 60%"></div></div>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.8rem; color: var(--text-secondary);">
+                    > Scanning for new knowledge...<br>
+                    > Optimization in progress...
+                </p>
+            </div>
+
+            <!-- Module 4: Contact -->
+            <div class="card">
+                <div class="card-title">ESTABLISH_UPLINK</div>
+                <ul class="contact-list">
+                    <li>
+                        <div class="contact-icon">@</div>
+                        <a href="#" class="contact-link">email@example.com</a>
+                    </li>
+                    <li>
+                        <div class="contact-icon">GH</div>
+                        <a href="#" class="contact-link">github.com/username</a>
+                    </li>
+                    <li>
+                        <div class="contact-icon">LOC</div>
+                        <span class="contact-link">Shenzhen, CN</span>
+                    </li>
+                </ul>
+                <div style="margin-top: auto; border: 1px dashed var(--border-color); padding: 10px; text-align: center;">
+                    <p style="font-size: 0.8rem; color: var(--accent-cyan);">ENCRYPTED CONNECTION SECURE</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>INITIATED: 2025 // TERMINAL SESSION ACTIVE</p>
+        </footer>
+    </div>
+</body>
+</html>
